@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💼 Job Portal with Search & Filters</h1>
+
+    <div class="search-section">
+        <input type="text" id="searchInput" placeholder="🔍 Search Job Title">
+
+        <select id="locationFilter">
+            <option value="">All Locations</option>
+            <option>Chennai</option>
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+            <option>Mumbai</option>
+        </select>
+
+        <select id="typeFilter">
+            <option value="">All Types</option>
+            <option>Full-Time</option>
+            <option>Part-Time</option>
+            <option>Internship</option>
+        </select>
+    </div>
+
+    <div id="jobContainer" class="job-container"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(
+        135deg,
+        #ff6b6b,
+        #feca57,
+        #48dbfb,
+        #1dd1a1
+    );
+    background-size:400% 400%;
+    animation:bg 8s infinite alternate;
+    padding:30px;
+}
+
+@keyframes bg{
+    from{background-position:left;}
+    to{background-position:right;}
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:40px;
+    text-shadow:2px 2px 8px black;
+}
+
+.search-section{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+.search-section input,
+.search-section select{
+    flex:1;
+    min-width:220px;
+    padding:12px;
+    border:2px solid #6c5ce7;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.job-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.job-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-10px);
+}
+
+.job-title{
+    color:#6c5ce7;
+    margin-bottom:10px;
+}
+
+.company{
+    color:#00b894;
+    font-weight:bold;
+}
+
+.location{
+    color:#0984e3;
+}
+
+.job-type{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 12px;
+    border-radius:20px;
+    color:white;
+    background:#ff7675;
+}
+
+.apply-btn{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    background:linear-gradient(45deg,#6c5ce7,#00cec9);
+}
+
+.apply-btn:hover{
+    opacity:.9;
+}
+const jobs = [
+{
+title:"Frontend Developer",
+company:"Tech Solutions",
+location:"Chennai",
+type:"Full-Time"
+},
+{
+title:"UI/UX Designer",
+company:"Creative Studio",
+location:"Bangalore",
+type:"Part-Time"
+},
+{
+title:"Java Developer",
+company:"Infosys",
+location:"Hyderabad",
+type:"Full-Time"
+},
+{
+title:"Data Analyst",
+company:"TCS",
+location:"Mumbai",
+type:"Internship"
+},
+{
+title:"React Developer",
+company:"Wipro",
+location:"Chennai",
+type:"Full-Time"
+},
+{
+title:"Python Developer",
+company:"Zoho",
+location:"Bangalore",
+type:"Internship"
+}
+];
+
+const jobContainer =
+document.getElementById("jobContainer");
+
+const searchInput =
+document.getElementById("searchInput");
+
+const locationFilter =
+document.getElementById("locationFilter");
+
+const typeFilter =
+document.getElementById("typeFilter");
+
+function displayJobs(jobList){
+
+jobContainer.innerHTML="";
+
+jobList.forEach(job=>{
+
+jobContainer.innerHTML += `
+<div class="job-card">
+
+<h2 class="job-title">${job.title}</h2>
+
+<p class="company">🏢 ${job.company}</p>
+
+<p class="location">📍 ${job.location}</p>
+
+<span class="job-type">${job.type}</span>
+
+<button class="apply-btn">
+Apply Now
+</button>
+
+</div>
+`;
+});
+}
+
+function filterJobs(){
+
+const search =
+searchInput.value.toLowerCase();
+
+const location =
+locationFilter.value;
+
+const type =
+typeFilter.value;
+
+const filtered = jobs.filter(job =>
+
+job.title.toLowerCase().includes(search)
+
+&&
+
+(location === "" ||
+job.location === location)
+
+&&
+
+(type === "" ||
+job.type === type)
+
+);
+
+displayJobs(filtered);
+}
+
+searchInput.addEventListener(
+"keyup",
+filterJobs
+);
+
+locationFilter.addEventListener(
+"change",
+filterJobs
+);
+
+typeFilter.addEventListener(
+"change",
+filterJobs
+);
+
+displayJobs(jobs);
